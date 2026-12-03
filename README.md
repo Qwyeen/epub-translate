@@ -2,7 +2,7 @@
 
 Turn an English EPUB into two Chinese editions: a **Chinese-only** edition and a **paragraph-interleaved bilingual** edition. Both keep the original book's CSS, images, table of contents, and page-list anchors, so they open in any e-reader like the original.
 
-The translation is done by an AI coding agent ([Claude Code](https://claude.com/claude-code)). Deterministic Python scripts sit on both sides of the agent and check its work. This repo is mostly about that split: what the agent is trusted with, what it is not, and how the scripts catch the agent's mistakes before they reach the book.
+I designed the pipeline around an LLM agent as one component: the agent translates, and deterministic Python scripts on both sides decide what it sees and check everything it writes before it reaches the book. The design question here is that split: what the model is trusted with, what it is not, and how the code catches the model's mistakes.
 
 ## Architecture
 
