@@ -33,6 +33,17 @@ The agent and the scripts hand off through files, never through a live API call.
 
 The full design rationale, including the bugs that shaped it, is in [`DESIGN.md`](DESIGN.md) (in Chinese).
 
+## Example
+
+[`examples/jekyll/`](examples/jekyll/) runs the pipeline on *The Strange Case of Dr. Jekyll and Mr. Hyde* (Standard Ebooks edition, public domain). Chapter 1 and the table of contents are translated; the other chapters stay in English, which is how a book looks partway through.
+
+- [`Jekyll_and_Hyde_bilingual.epub`](examples/jekyll/Jekyll_and_Hyde_bilingual.epub) and [`Jekyll_and_Hyde_zh.epub`](examples/jekyll/Jekyll_and_Hyde_zh.epub): the two built editions
+- [`workspace/`](examples/jekyll/workspace/): what the agent was given (`003.json`) and what it returned (`003.zh.json`), plus the glossary and the Chinese title
+
+Both gates pass on this chapter: `check.py` confirms 29 of 29 blocks with matching inline markup (every `<abbr>` around "Mr." survives as `<abbr>` around 先生), and `consistency.py` reports no drift against the 15-entry glossary.
+
+![Bilingual edition, chapter 1](examples/jekyll/bilingual-preview.png)
+
 ## Usage
 
 Requires Python 3.11+ and `lxml`.
